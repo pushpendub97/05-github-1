@@ -1,7 +1,49 @@
 ---
-title: "Analysis 1"
+title: "A Beautiful Graphic"
 format: html
 author: "Pushpendu Biswas"
+execute: 
+  echo: false
+  warning: false
 ---
 
 Pushpendu is a data maestro!
+
+```{r}
+suppressPackageStartupMessages(library(tidyverse))
+```
+
+```{r}
+# 1. Prepare and filter the data (using tidyverse piping)
+plot_data <- iris |> 
+  mutate(Species = str_to_title(Species)) # Capitalize species names for the legend
+
+# 2. Create the beautiful graphic
+ggplot(data = plot_data, aes(x = Sepal.Length, y = Sepal.Width, color = Species, size = Petal.Length)) +
+  # Add points with some transparency (alpha) so overlapping points are visible
+  geom_point(alpha = 0.75) +
+  # Use a gorgeous, modern color palette
+  scale_color_manual(values = c("Setosa" = "#FF6B6B", "Versicolor" = "#4D96FF", "Virginica" = "#6BCB77")) +
+  # Fine-tune the size mapping so points don't get too tiny or overwhelmingly huge
+  scale_size_continuous(range = c(2, 7)) +
+  # Apply a clean, minimalist theme
+  theme_minimal(base_size = 14) + 
+  # Clean up the labels and add a title/subtitle
+  labs(
+    title = "Iris Species Morphological Analysis",
+    subtitle = "Comparing sepal dimensions and petal length across species",
+    x = "Sepal Length (cm)",
+    y = "Sepal Width (cm)",
+    color = "Species",
+    size = "Petal Length (cm)",
+    caption = "Data source: Built-in 'iris' dataset"
+  ) +
+  # Customize the theme for that extra premium feel
+  theme(
+    plot.title = element_text(face = "bold", size = 16, color = "#2C3E50"),
+    plot.subtitle = element_text(italic = TRUE, color = "#7F8C8D", margin = margin(b = 12)),
+    panel.grid.minor = element_blank(), # Remove minor grid lines for a cleaner look
+    legend.position = "right",
+    legend.title = element_text(face = "bold")
+  )
+```
